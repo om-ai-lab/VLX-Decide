@@ -1,0 +1,100 @@
+{
+  "scenario": "Demo 02 — Mobile GUI next-step tap selection from 7 candidate coordinates given multi-step task history.",
+  "request": {
+    "state": "Phone task: Turn on the notifications in the lunch recipes app for new updates on the recipes. Next step: Click on the settings icon at the top right corner of the screen.",
+    "images": [
+      "lunch_recipes_screen.jpg"
+    ],
+    "coords": "norm1000",
+    "questions": {
+      "next_tap": {
+        "type": "choice",
+        "render": "marks",
+        "instructions": "Where should I tap next?",
+        "criteria": {
+          "A": {
+            "region": {
+              "image": 0,
+              "point": [
+                375,
+                97
+              ]
+            }
+          },
+          "B": {
+            "region": {
+              "image": 0,
+              "point": [
+                719,
+                254
+              ]
+            }
+          },
+          "C": {
+            "region": {
+              "image": 0,
+              "point": [
+                692,
+                451
+              ]
+            }
+          },
+          "D": {
+            "region": {
+              "image": 0,
+              "point": [
+                445,
+                209
+              ]
+            }
+          },
+          "E": {
+            "region": {
+              "image": 0,
+              "point": [
+                465,
+                879
+              ]
+            }
+          },
+          "F": {
+            "region": {
+              "image": 0,
+              "point": [
+                819,
+                404
+              ]
+            }
+          },
+          "G": {
+            "region": {
+              "image": 0,
+              "point": [
+                953,
+                85
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "observed_response": {
+    "answers": {
+      "next_tap": {
+        "type": "choice",
+        "choice": "G",
+        "probabilities": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.0,
+          "D": 0.0,
+          "E": 0.0,
+          "F": 0.0,
+          "G": 1.0
+        },
+        "confidence": 1.0
+      }
+    }
+  }
+}
