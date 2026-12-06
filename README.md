@@ -110,73 +110,17 @@ The six real inference examples below showcase **VLX-Decide** across dense refer
         <a href="assets/demos/demo-05-multiframe-motion-en.png"><img src="assets/demos/demo-05-multiframe-motion-en.png" alt="Demo 05: Multi-frame 3D spatial motion reasoning across two photos" width="100%" style="display:block"></a>
       </td>
       <td width="50%" align="center" style="padding:4px">
-        <a href="assets/demos/demo-06-embodied-trajectory-en.png"><img src="assets/demos/demo-06-embodied-trajectory-en.png" alt="Demo 06: Embodied person-following trajectory selection from robot video" width="100%" style="display:block"></a>
+        <a href="assets/demos/demo-06-embodied-trajectory-en.gif"><img src="assets/demos/demo-06-embodied-trajectory-en.gif" alt="Demo 06: Embodied person-following trajectory selection (animated replay of 13-frame robot video and overlaid A/B plans)" width="100%" style="display:block"></a>
       </td>
     </tr>
   </tbody>
 </table>
 
-### Structured Request & Real Output Payloads
-
-Inspect the exact structured JSON requests and real VLX-Decide probability distributions corresponding to the six demo cards under [`examples/`](examples/README.md):
-
-| Demo | Capability & Modality | Type | Real Prediction | Payload |
-| --- | --- | --- | --- | --- |
-| 01 · Dense Referential Grounding | Image (`marks`, 9 boxes) | `choice` | **`B`** (`99.6%`) | [`examples/01_referential_grounding.json`](examples/01_referential_grounding.json) |
-| 02 · Mobile GUI Action | Screenshot + History (7 points) | `choice` | **`G`** (`100.0%`) | [`examples/02_mobile_gui_action.json`](examples/02_mobile_gui_action.json) |
-| 03 · Embodied Free-Space Pointing | Image + Red Box (4 points) | `choice` | **`D`** (`100.0%`) | [`examples/03_spatial_pointing.json`](examples/03_spatial_pointing.json) |
-| 04 · Region Anti-Hallucination | Image + Subject Box | `noul` | **`No`** (`99.0%`) | [`examples/04_region_verification.json`](examples/04_region_verification.json) |
-| 05 · Multi-Frame 3D Motion | Two Real Photos | `choice` | **`B`** (`90.2%`) | [`examples/05_multiframe_motion.json`](examples/05_multiframe_motion.json) |
-| 06 · Embodied Trajectory Plan | 13-Frame Video + Waypoints | `choice` | **`A`** (`99.2%`) | [`examples/06_embodied_trajectory.json`](examples/06_embodied_trajectory.json) |
-
-<details>
-<summary><b>Preview a real grounded request & single-pass response (Demo 01 · 9-way motorcycle grounding)</b></summary>
-
-```json
-{
-  "images": ["street_motorcycles.jpg"],
-  "coords": "norm1000",
-  "questions": {
-    "refer": {
-      "type": "choice",
-      "render": "marks",
-      "instructions": "Pick the region that matches the description 'first motorcycle on the left'.",
-      "criteria": {
-        "A": { "region": { "image": 0, "bbox": [734, 243, 1000, 887] } },
-        "B": { "region": { "image": 0, "bbox": [2, 311, 194, 861] } },
-        "C": { "region": { "image": 0, "bbox": [486, 156, 550, 349] } },
-        "D": { "region": { "image": 0, "bbox": [175, 245, 400, 800] } },
-        "E": { "region": { "image": 0, "bbox": [725, 384, 1000, 922] } },
-        "F": { "region": { "image": 0, "bbox": [320, 125, 397, 342] } },
-        "G": { "region": { "image": 0, "bbox": [577, 387, 783, 925] } },
-        "H": { "region": { "image": 0, "bbox": [342, 248, 666, 972] } },
-        "I": { "region": { "image": 0, "bbox": [361, 358, 652, 983] } }
-      }
-    }
-  }
-}
-```
-
-```json
-{
-  "answers": {
-    "refer": {
-      "type": "choice",
-      "choice": "B",
-      "probabilities": { "A": 0.0, "B": 0.996, "C": 0.0, "D": 0.002, "E": 0.0, "F": 0.0, "G": 0.0, "H": 0.0, "I": 0.001 },
-      "confidence": 0.996
-    }
-  }
-}
-```
-
-</details>
-
 <a name="interface"></a>
 
 ## 🧩 Unified Decision Interface
 
-VLX-Decide separates the **observation context** from the **candidate domain**, allowing heterogeneous digital and physical agent operations to share one compact schema:
+VLX-Decide separates the **observation context** from the **candidate domain**, allowing heterogeneous digital and physical agent operations to share one unified interface:
 
 ### Three Native Decision Types
 
@@ -234,15 +178,15 @@ VLX-Decide is planned as a family of multimodal decision models spanning edge-to
 
 | Component | Details | Status |
 | --- | --- | --- |
-| Project Overview & Demo Showcase | Technical introduction, architecture overview, RSI trajectory, and protocol examples | **Released** *(this repository)* |
+| Project Overview & Demo Showcase | Technical introduction, architecture overview, RSI trajectory, and representative demos | **Released** *(this repository)* |
 | **VLX-Decide-1.0 Models** | `2B` / `27B` checkpoints | **Coming Soon** |
-| **Inference & Serving Runtime** | Local Python inference, `/v1/systemone` HTTP server, and deployment guides | **Coming Soon** |
+| **Inference & Serving Runtime** | Local Python inference, HTTP serving, and deployment guides | **Coming Soon** |
 | **Interactive Online Demo** | Hosted multimodal decision playground on [VLX Platform](https://platform.om-ai.com) | **Coming Soon** |
 | **Technical Blog** | Detailed capability analysis, benchmarks, and case studies | **Coming Soon** |
 
 ### 📦 Repository Scope
 
-This repository currently provides the official VLX-Decide overview, architecture materials, representative demo cards, and example decision payloads. **Model weights and inference packages are not yet hosted here and will be announced once released.** Stay tuned via this repository and the OmAI Lab community channels below.
+This repository currently provides the official VLX-Decide overview, architecture materials, and representative demo showcases. **Model weights, inference packages, and final API specifications are not yet released here and will be announced once ready.** Stay tuned via this repository and the OmAI Lab community channels below.
 
 Documentation corrections, broken-link reports, and demo feedback are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md).
 

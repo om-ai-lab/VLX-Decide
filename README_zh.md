@@ -110,73 +110,17 @@
         <a href="assets/demos/demo-05-multiframe-motion-zh.png"><img src="assets/demos/demo-05-multiframe-motion-zh.png" alt="示例 05：跨帧真实场景 3D 空间位移判断（双图 choice）" width="100%" style="display:block"></a>
       </td>
       <td width="50%" align="center" style="padding:4px">
-        <a href="assets/demos/demo-06-embodied-trajectory-zh.png"><img src="assets/demos/demo-06-embodied-trajectory-zh.png" alt="示例 06：具身机器人跟踪轨迹规划选择（视频 + 轨迹 choice）" width="100%" style="display:block"></a>
+        <a href="assets/demos/demo-06-embodied-trajectory-zh.gif"><img src="assets/demos/demo-06-embodied-trajectory-zh.gif" alt="示例 06：具身机器人跟踪轨迹规划选择（13 帧机载视频循环动图 + 末帧 A/B 轨迹叠加）" width="100%" style="display:block"></a>
       </td>
     </tr>
   </tbody>
 </table>
 
-### 真实请求与实测输出协议样例
-
-六张示例卡片对应的结构化 JSON 请求与实测概率分布存放在 [`examples/`](examples/README.md) 目录中：
-
-| 示例 | 能力与模态 | 题型 | 实测预测 | 协议文件 |
-| --- | --- | --- | --- | --- |
-| 01 · 密集同类目标指代框选 | 图像（`marks`，9 框） | `choice` | **`B`**（`99.6%`） | [`examples/01_referential_grounding.json`](examples/01_referential_grounding.json) |
-| 02 · 手机端 GUI 下一步点击 | 截图 + 历史步骤（7 点） | `choice` | **`G`**（`100.0%`） | [`examples/02_mobile_gui_action.json`](examples/02_mobile_gui_action.json) |
-| 03 · 具身空间约束空位点选 | 图像 + 红框约束（4 点） | `choice` | **`D`**（`100.0%`） | [`examples/03_spatial_pointing.json`](examples/03_spatial_pointing.json) |
-| 04 · 局部区域抗幻觉核验 | 图像 + 目标框 | `noul` | **`No`**（`99.0%`） | [`examples/04_region_verification.json`](examples/04_region_verification.json) |
-| 05 · 跨帧 3D 空间位移判断 | 双帧实拍对比 | `choice` | **`B`**（`90.2%`） | [`examples/05_multiframe_motion.json`](examples/05_multiframe_motion.json) |
-| 06 · 具身机器人轨迹规划选择 | 13 帧视频 + 米制路点 | `choice` | **`A`**（`99.2%`） | [`examples/06_embodied_trajectory.json`](examples/06_embodied_trajectory.json) |
-
-<details>
-<summary><b>展开查看真实协议样例（示例 01：9 选密集摩托车指代）</b></summary>
-
-```json
-{
-  "images": ["street_motorcycles.jpg"],
-  "coords": "norm1000",
-  "questions": {
-    "refer": {
-      "type": "choice",
-      "render": "marks",
-      "instructions": "Pick the region that matches the description 'first motorcycle on the left'.",
-      "criteria": {
-        "A": { "region": { "image": 0, "bbox": [734, 243, 1000, 887] } },
-        "B": { "region": { "image": 0, "bbox": [2, 311, 194, 861] } },
-        "C": { "region": { "image": 0, "bbox": [486, 156, 550, 349] } },
-        "D": { "region": { "image": 0, "bbox": [175, 245, 400, 800] } },
-        "E": { "region": { "image": 0, "bbox": [725, 384, 1000, 922] } },
-        "F": { "region": { "image": 0, "bbox": [320, 125, 397, 342] } },
-        "G": { "region": { "image": 0, "bbox": [577, 387, 783, 925] } },
-        "H": { "region": { "image": 0, "bbox": [342, 248, 666, 972] } },
-        "I": { "region": { "image": 0, "bbox": [361, 358, 652, 983] } }
-      }
-    }
-  }
-}
-```
-
-```json
-{
-  "answers": {
-    "refer": {
-      "type": "choice",
-      "choice": "B",
-      "probabilities": { "A": 0.0, "B": 0.996, "C": 0.0, "D": 0.002, "E": 0.0, "F": 0.0, "G": 0.0, "H": 0.0, "I": 0.001 },
-      "confidence": 0.996
-    }
-  }
-}
-```
-
-</details>
-
 <a name="interface"></a>
 
 ## 🧩 统一决策接口
 
-VLX-Decide 将**观测上下文**与**候选空间**解耦，使数字智能体与物理具身智能体的异构决策任务共享同一套简洁协议：
+VLX-Decide 将**观测上下文**与**候选空间**解耦，使数字智能体与物理具身智能体的异构决策任务共享同一套统一接口：
 
 ### 三种原生决策题型
 
@@ -234,15 +178,15 @@ VLX-Decide 规划覆盖从端侧到云端的多尺寸多模态决策模型家族
 
 | 模块 | 说明 | 当前状态 |
 | --- | --- | --- |
-| 项目主页与场景示例 | 官方技术介绍、架构总览、RSI 演进轨迹与协议样例 | **已发布** *（本仓库）* |
+| 项目主页与场景示例 | 官方技术介绍、架构总览、RSI 演进轨迹与真实场景示例 | **已发布** *（本仓库）* |
 | **VLX-Decide-1.0 系列模型** | `2B` / `27B` 模型权重 | **Coming Soon** |
-| **推理与服务部署代码** | 本地 Python 推理、`/v1/systemone` HTTP 服务与部署文档 | **Coming Soon** |
+| **推理与服务部署代码** | 本地 Python 推理、HTTP 服务与部署文档 | **Coming Soon** |
 | **线上交互体验** | 托管于 [VLX 平台](https://platform.om-ai.com) 的多模态决策在线体验 | **Coming Soon** |
 | **技术博客** | 详细能力拆解、基准对比与更多真实案例 | **Coming Soon** |
 
 ### 📦 仓库范围说明
 
-本仓库现阶段提供 VLX-Decide 的官方项目介绍、架构素材、场景示例与协议样例。**模型权重下载与本地推理部署包即将推出（Coming Soon）**，敬请关注本仓库更新及下方 OmAI Lab 官方社群通知。
+本仓库现阶段提供 VLX-Decide 的官方项目介绍、架构素材与真实场景示例。**模型权重下载、本地推理部署包与最终接口规范即将推出（Coming Soon）**，敬请关注本仓库更新及下方 OmAI Lab 官方社群通知。
 
 欢迎提交文档勘误、失效链接反馈与场景建议，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
