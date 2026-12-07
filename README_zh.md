@@ -229,7 +229,7 @@ VLX-Decide 规划覆盖从端侧到云端的多尺寸多模态决策模型家族
 
 ## 📄 开源协议
 
-本项目及后续发布的 VLX-Decide 模型遵循 [OmAI Model License v1.0](LICENSE)（非商业研究与评估不受年营收限制；年营收低于 1,000 万美元的实体可免费用于商业用途）。完整条款请参见 [LICENSE](LICENSE)。
+本项目及后续发布的 VLX-Decide 模型遵循 [OmAI Model License v1.0](LICENSE)。完整条款请参见 [LICENSE](LICENSE)。
 
 <p align="center">
   <a href="#top">↑ 返回顶部</a>
