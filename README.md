@@ -229,7 +229,7 @@ For technical support, partnerships, and community inquiries, contact us at **[m
 
 ## 📄 License
 
-This project and the upcoming VLX-Decide models are licensed under the [OmAI Model License v1.0](LICENSE) (non-commercial research and evaluation permitted regardless of annual revenue; commercial use permitted below US$10,000,000 annual revenue). See [LICENSE](LICENSE) for full terms.
+This project and the upcoming VLX-Decide models are licensed under the [OmAI Model License v1.0](LICENSE) . See [LICENSE](LICENSE) for full terms.
 
 <p align="center">
   <a href="#top">↑ Back to top</a>
