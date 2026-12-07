@@ -2,7 +2,7 @@
 
 English | [中文](#中文说明)
 
-This repository currently hosts the official **VLX-Decide** technical overview, architecture visuals, and representative demo showcases. Model weights, inference packages, and final API specifications are **Coming Soon**.
+This repository currently hosts the official **VLX-Decide** technical overview, architecture visuals, and representative demo showcases. Model weights are **Coming Soon**.
 
 ## Contribution Scope
 
@@ -27,7 +27,7 @@ Please include the affected file or figure, what looks wrong or unclear, and you
 
 ## 中文说明
 
-本仓库目前用于发布 **VLX-Decide** 的官方技术概览、架构素材与真实场景示例。模型权重、推理部署包与最终接口规范目前处于 **Coming Soon** 阶段。
+本仓库目前用于发布 **VLX-Decide** 的官方技术概览、架构素材与真实场景示例。模型权重目前处于 **Coming Soon** 阶段。
 
 欢迎就以下方面提交 Issue 或 PR：
 

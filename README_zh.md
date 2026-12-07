@@ -26,14 +26,8 @@
   <a href="#roadmap">
     <img alt="模型权重即将发布" src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-d97706?style=flat-square">
   </a>
-  <a href="#roadmap">
-    <img alt="推理代码即将发布" src="https://img.shields.io/badge/%F0%9F%92%BB%20Inference%20Code-Coming%20Soon-64748b?style=flat-square">
-  </a>
-  <a href="#roadmap">
-    <img alt="在线体验即将上线" src="https://img.shields.io/badge/%F0%9F%9A%80%20Interactive%20Demo-Coming%20Soon-0d9488?style=flat-square">
-  </a>
   <a href="https://platform.om-ai.com">
-    <img alt="VLX 平台" src="https://img.shields.io/badge/VLX%20%E5%B9%B3%E5%8F%B0-om--ai.com-2563eb?style=flat-square">
+    <img alt="VLX 平台" src="https://img.shields.io/badge/%F0%9F%9A%80%20VLX%20%E5%B9%B3%E5%8F%B0-om--ai.com-2563eb?style=flat-square">
   </a>
 </p>
 
@@ -51,7 +45,7 @@
 ---
 
 > [!NOTE]
-> **预发布预览仓库 · 模型 Coming Soon**：本仓库目前用于展示 **VLX-Decide** 的官方技术概览、架构设计、自迭代轨迹与代表性决策示例。`VLX-Decide-1.0` 系列模型权重、推理部署包与线上交互体验均在准备中（**Coming Soon**）。
+> **预发布预览仓库 · 模型 Coming Soon**：本仓库目前用于展示 **VLX-Decide** 的官方技术概览、架构设计、自迭代轨迹与代表性决策示例。`VLX-Decide-1.0` 系列模型权重即将发布（**Coming Soon**），在线交互体验请前往 [om-ai.com](https://platform.om-ai.com)。
 
 <a name="overview"></a>
 
@@ -180,13 +174,11 @@ VLX-Decide 规划覆盖从端侧到云端的多尺寸多模态决策模型家族
 | --- | --- | --- |
 | 项目主页与场景示例 | 官方技术介绍、架构总览、RSI 演进轨迹与真实场景示例 | **已发布** *（本仓库）* |
 | **VLX-Decide-1.0 系列模型** | `2B` / `27B` 模型权重 | **Coming Soon** |
-| **推理与服务部署代码** | 本地 Python 推理、HTTP 服务与部署文档 | **Coming Soon** |
-| **线上交互体验** | 托管于 [VLX 平台](https://platform.om-ai.com) 的多模态决策在线体验 | **Coming Soon** |
 | **技术博客** | 详细能力拆解、基准对比与更多真实案例 | **Coming Soon** |
 
 ### 📦 仓库范围说明
 
-本仓库现阶段提供 VLX-Decide 的官方项目介绍、架构素材与真实场景示例。**模型权重下载、本地推理部署包与最终接口规范即将推出（Coming Soon）**，敬请关注本仓库更新及下方 OmAI Lab 官方社群通知。
+本仓库现阶段提供 VLX-Decide 的官方项目介绍、架构素材与真实场景示例。**模型权重尚未在本仓库发布，敬请关注后续更新。** 在线交互体验请前往 [om-ai.com](https://platform.om-ai.com)，也欢迎加入下方 OmAI Lab 官方社群获取发布通知。
 
 欢迎提交文档勘误、失效链接反馈与场景建议，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

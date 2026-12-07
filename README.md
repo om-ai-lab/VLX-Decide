@@ -26,14 +26,8 @@
   <a href="#roadmap">
     <img alt="Model Weights Coming Soon" src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-d97706?style=flat-square">
   </a>
-  <a href="#roadmap">
-    <img alt="Inference Code Coming Soon" src="https://img.shields.io/badge/%F0%9F%92%BB%20Inference%20Code-Coming%20Soon-64748b?style=flat-square">
-  </a>
-  <a href="#roadmap">
-    <img alt="Interactive Demo Coming Soon" src="https://img.shields.io/badge/%F0%9F%9A%80%20Interactive%20Demo-Coming%20Soon-0d9488?style=flat-square">
-  </a>
   <a href="https://platform.om-ai.com">
-    <img alt="VLX Platform" src="https://img.shields.io/badge/VLX%20Platform-om--ai.com-2563eb?style=flat-square">
+    <img alt="VLX Platform" src="https://img.shields.io/badge/%F0%9F%9A%80%20VLX%20Platform-om--ai.com-2563eb?style=flat-square">
   </a>
 </p>
 
@@ -51,7 +45,7 @@
 ---
 
 > [!NOTE]
-> **Preview Repository — Models Coming Soon:** This repository currently hosts the official **VLX-Decide** technical overview, architecture introduction, and representative decision demos. Model checkpoints (`VLX-Decide-1.0` series), inference packages, and online platform demos are **coming soon**.
+> **Preview Repository — Models Coming Soon:** This repository currently hosts the official **VLX-Decide** technical overview, architecture introduction, and representative decision demos. Model checkpoints (`VLX-Decide-1.0` series) are **coming soon**. Interactive demos are hosted on [om-ai.com](https://platform.om-ai.com).
 
 <a name="overview"></a>
 
@@ -180,13 +174,11 @@ VLX-Decide is planned as a family of multimodal decision models spanning edge-to
 | --- | --- | --- |
 | Project Overview & Demo Showcase | Technical introduction, architecture overview, RSI trajectory, and representative demos | **Released** *(this repository)* |
 | **VLX-Decide-1.0 Models** | `2B` / `27B` checkpoints | **Coming Soon** |
-| **Inference & Serving Runtime** | Local Python inference, HTTP serving, and deployment guides | **Coming Soon** |
-| **Interactive Online Demo** | Hosted multimodal decision playground on [VLX Platform](https://platform.om-ai.com) | **Coming Soon** |
 | **Technical Blog** | Detailed capability analysis, benchmarks, and case studies | **Coming Soon** |
 
 ### 📦 Repository Scope
 
-This repository currently provides the official VLX-Decide overview, architecture materials, and representative demo showcases. **Model weights, inference packages, and final API specifications are not yet released here and will be announced once ready.** Stay tuned via this repository and the OmAI Lab community channels below.
+This repository currently provides the official VLX-Decide overview, architecture materials, and representative demo showcases. **Model weights are not yet released here and will be announced once ready.** For interactive online demos, visit [om-ai.com](https://platform.om-ai.com). Stay tuned via this repository and the OmAI Lab community channels below.
 
 Documentation corrections, broken-link reports, and demo feedback are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md).
 
