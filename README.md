@@ -23,6 +23,9 @@
     <img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white&style=flat-square">
   </a>
   <br>
+  <a href="https://arxiv.org/abs/2612.11416">
+    <img alt="Paper (arXiv:2612.11416)" src="https://img.shields.io/badge/arXiv-2612.11416-b31b1b?logo=arxiv&logoColor=white&style=flat-square">
+  </a>
   <a href="#roadmap">
     <img alt="Model Weights Coming Soon" src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-d97706?style=flat-square">
   </a>
