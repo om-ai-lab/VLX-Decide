@@ -26,8 +26,11 @@
   <a href="https://arxiv.org/abs/2612.11416">
     <img alt="Paper (arXiv:2612.11416)" src="https://img.shields.io/badge/arXiv-2612.11416-b31b1b?logo=arxiv&logoColor=white&style=flat-square">
   </a>
-  <a href="#roadmap">
-    <img alt="Model Weights Coming Soon" src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-d97706?style=flat-square">
+  <a href="https://huggingface.co/omlab/VLX-Decide-1.0-2B">
+    <img alt="VLX-Decide-1.0-2B on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-VLX--Decide--1.0--2B-a15c07?style=flat-square&amp;logo=huggingface&amp;logoColor=white">
+  </a>
+  <a href="https://huggingface.co/omlab/VLX-Decide-1.0-27B">
+    <img alt="VLX-Decide-1.0-27B on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-VLX--Decide--1.0--27B-a15c07?style=flat-square&amp;logo=huggingface&amp;logoColor=white">
   </a>
   <a href="https://platform.om-ai.com">
     <img alt="VLX Platform" src="https://img.shields.io/badge/%F0%9F%9A%80%20VLX%20Platform-om--ai.com-2563eb?style=flat-square">
@@ -37,18 +40,16 @@
 <p align="center">
   <a href="#overview">Overview</a> &nbsp;·&nbsp;
   <a href="#highlights">Highlights</a> &nbsp;·&nbsp;
+  <a href="#models">Models</a> &nbsp;·&nbsp;
+  <a href="#quickstart">Quick Start</a> &nbsp;·&nbsp;
   <a href="#demos">Demos</a> &nbsp;·&nbsp;
   <a href="#interface">Decision Interface</a> &nbsp;·&nbsp;
   <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#rsi">Self-Improvement</a> &nbsp;·&nbsp;
-  <a href="#roadmap">Release Status</a> &nbsp;·&nbsp;
   <a href="#community">Community</a>
 </p>
 
 ---
-
-> [!NOTE]
-> **Preview Repository — Models Coming Soon:** This repository currently hosts the official **VLX-Decide** technical overview, architecture introduction, and representative decision demos. Model checkpoints (`VLX-Decide-1.0` series) are **coming soon**. Interactive demos are hosted on [om-ai.com](https://platform.om-ai.com).
 
 <a name="overview"></a>
 
@@ -77,6 +78,49 @@ Each candidate retains a stable identifier linked back to its original text, bou
 - **📍 Grounded multimodal candidates** — Options and question subjects can directly reference bounding boxes, points, polygons, GUI targets, video timestamps/segments, trajectories, or inline media via `text`, `marks`, or `media` rendering.
 - **🧠 Mixture of Readouts (MoR)** — Combines an answer-code readout with a candidate readout—a learned match between the question and each candidate's contextual representation—through a learned gate, improving accuracy on large option sets and candidate-order consistency.
 - **📈 Autonomous self-improvement (RSI)** — Continuous closed-loop iteration from full evaluation and failure attribution to automated training and comparative validation.
+
+<a name="models"></a>
+
+## Open-Source Models
+
+| Model | Parameters | Inputs | Hugging Face | Status |
+| --- | ---: | --- | --- | --- |
+| VLX-Decide-1.0-2B | 2.21B | Text, JSON, images, video | [Model card and download](https://huggingface.co/omlab/VLX-Decide-1.0-2B) | Released |
+| VLX-Decide-1.0-27B | 26.09B | Text, JSON, images, video | [Model card and download](https://huggingface.co/omlab/VLX-Decide-1.0-27B) | Released |
+
+<a name="quickstart"></a>
+
+## 🚀 Quick Start
+
+Clone the inference code and install its dependencies in a Python 3.12 CUDA environment.
+
+```bash
+git clone https://github.com/om-ai-lab/VLX-Decide.git
+cd VLX-Decide
+python -m pip install -r requirements.txt
+```
+
+From the repository root, run an image decision with the 2B model. The first call downloads the model package from Hugging Face.
+
+```python
+from PIL import Image
+from vlx_decide_runtime import VLXDecide
+
+model = VLXDecide.from_pretrained("omlab/VLX-Decide-1.0-2B", device="cuda:0")
+answers = model.decide({
+    "images": [Image.new("RGB", (224, 224), "blue")],
+    "questions": {
+        "color": {
+            "type": "choice",
+            "instructions": "What color is the image?",
+            "criteria": {"blue": "Blue", "red": "Red"},
+        },
+    },
+})
+print(answers["color"]["probabilities"])
+```
+
+For hardware requirements, 27B setup, image and video requests, and local HTTP serving, see the [inference guide](docs/inference.md).
 
 <a name="demos"></a>
 
@@ -167,24 +211,6 @@ To scale decision quality across diverse domains without manual trial-and-error,
   <sub>Real autonomous self-improvement trajectory of <strong>VLX-Decide-1.0 (2B)</strong> on Decision Index public text (Baseline <strong>35.3</strong> → <strong>64.5</strong>). Each round runs plan design, automated training, and comparative validation.</sub>
 </p>
 
-<a name="roadmap"></a>
-
-## 🚀 Release Status & Roadmap
-
-VLX-Decide is planned as a family of multimodal decision models spanning edge-to-cloud parameter scales. Below is the current release status:
-
-| Component | Details | Status |
-| --- | --- | --- |
-| Project Overview & Demo Showcase | Technical introduction, architecture overview, RSI trajectory, and representative demos | **Released** *(this repository)* |
-| **VLX-Decide-1.0 Models** | `2B` / `27B` checkpoints | **Coming Soon** |
-| **Technical Blog** | Detailed capability analysis, benchmarks, and case studies | **Coming Soon** |
-
-### 📦 Repository Scope
-
-This repository currently provides the official VLX-Decide overview, architecture materials, and representative demo showcases. **Model weights are not yet released here and will be announced once ready.** For interactive online demos, visit [om-ai.com](https://platform.om-ai.com). Stay tuned via this repository and the OmAI Lab community channels below.
-
-Documentation corrections, broken-link reports, and demo feedback are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md).
-
 <a name="community"></a>
 
 ## 🤝 Community
@@ -214,6 +240,8 @@ Join the VLX community to follow **VLX-Decide** release announcements, connect w
 
 For technical support, partnerships, and community inquiries, contact us at **[marketing@hzlh.com](mailto:marketing@hzlh.com)**.
 
+Documentation corrections, broken-link reports, and demo feedback are welcome. [CONTRIBUTING.md](CONTRIBUTING.md)
+
 <a name="lineage"></a>
 
 ## 🌱 Technology Lineage
@@ -222,9 +250,22 @@ For technical support, partnerships, and community inquiries, contact us at **[m
 
 [OmDet](https://github.com/om-ai-lab/OmDet) · [VLM-R1](https://github.com/om-ai-lab/VLM-R1) · [VLM-FO1](https://github.com/om-ai-lab/VLM-FO1) · [VLX-Seek](https://github.com/om-ai-lab/VLX-Seek) · [VLX-Flow](https://github.com/om-ai-lab/VLX-Flow) · [VLX-Go](https://github.com/om-ai-lab/VLX-Go) · [VLX-VR](https://github.com/om-ai-lab/VLX-VR)
 
+## Citation
+
+Please cite the VLX-Decide paper if you use the model or MADI in your work.
+
+```bibtex
+@article{zhao2026vlxdecide,
+  title={VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments},
+  author={Zhao, Tiancheng and Liu, Peng and Ma, Yibo and Fang, Chunxin and Lee, Kyusong},
+  journal={arXiv preprint arXiv:2612.11416},
+  year={2026}
+}
+```
+
 ## 📄 License
 
-This project and the upcoming VLX-Decide models are licensed under the [OmAI Model License v1.0](LICENSE) . See [LICENSE](LICENSE) for full terms.
+This project and the VLX-Decide models are licensed under the OmAI Model License v1.0. [LICENSE](LICENSE)
 
 <p align="center">
   <a href="#top">↑ Back to top</a>

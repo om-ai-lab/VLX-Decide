@@ -1,0 +1,13 @@
+# CUDA reference environment: PyTorch 2.10.0, torchvision 0.25.0.
+# Install torch and torchvision builds for the CUDA version used by your system.
+torch>=2.8
+torchvision
+transformers==5.17.0
+accelerate>=1.10
+safetensors>=0.6
+huggingface_hub>=1.0
+flash-linear-attention==0.5.2
+causal-conv1d==1.7.0
+einops
+pillow>=10.1
+opencv-python-headless

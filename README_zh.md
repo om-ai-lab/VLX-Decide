@@ -26,8 +26,11 @@
   <a href="https://arxiv.org/abs/2612.11416">
     <img alt="论文 (arXiv:2612.11416)" src="https://img.shields.io/badge/arXiv-2612.11416-b31b1b?logo=arxiv&logoColor=white&style=flat-square">
   </a>
-  <a href="#roadmap">
-    <img alt="模型权重即将发布" src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-d97706?style=flat-square">
+  <a href="https://huggingface.co/omlab/VLX-Decide-1.0-2B">
+    <img alt="Hugging Face 上的 VLX-Decide-1.0-2B" src="https://img.shields.io/badge/Hugging%20Face-VLX--Decide--1.0--2B-a15c07?style=flat-square&amp;logo=huggingface&amp;logoColor=white">
+  </a>
+  <a href="https://huggingface.co/omlab/VLX-Decide-1.0-27B">
+    <img alt="Hugging Face 上的 VLX-Decide-1.0-27B" src="https://img.shields.io/badge/Hugging%20Face-VLX--Decide--1.0--27B-a15c07?style=flat-square&amp;logo=huggingface&amp;logoColor=white">
   </a>
   <a href="https://platform.om-ai.com">
     <img alt="VLX 平台" src="https://img.shields.io/badge/%F0%9F%9A%80%20VLX%20%E5%B9%B3%E5%8F%B0-om--ai.com-2563eb?style=flat-square">
@@ -37,18 +40,16 @@
 <p align="center">
   <a href="#overview">项目概览</a> &nbsp;·&nbsp;
   <a href="#highlights">核心亮点</a> &nbsp;·&nbsp;
+  <a href="#models">开源模型</a> &nbsp;·&nbsp;
+  <a href="#quickstart">快速开始</a> &nbsp;·&nbsp;
   <a href="#demos">场景示例</a> &nbsp;·&nbsp;
   <a href="#interface">决策接口</a> &nbsp;·&nbsp;
   <a href="#architecture">模型架构</a> &nbsp;·&nbsp;
   <a href="#rsi">自迭代演进</a> &nbsp;·&nbsp;
-  <a href="#roadmap">发布状态</a> &nbsp;·&nbsp;
   <a href="#community">社区</a>
 </p>
 
 ---
-
-> [!NOTE]
-> **预发布预览仓库 · 模型 Coming Soon**：本仓库目前用于展示 **VLX-Decide** 的官方技术概览、架构设计、自迭代轨迹与代表性决策示例。`VLX-Decide-1.0` 系列模型权重即将发布（**Coming Soon**），在线交互体验请前往 [om-ai.com](https://platform.om-ai.com)。
 
 <a name="overview"></a>
 
@@ -77,6 +78,49 @@
 - **📍 原生多模态锚定候选（Grounded Options）** — 选项或提问对象可直接指向图像框/点/多边形、GUI 控件、视频时刻/片段、轨迹或独立媒体裁剪，支持 `text`、`marks`、`media` 三种呈现方式。
 - **🧠 混合决策架构（Mixture of Readouts, MoR）** — 在双向全注意力语义表示之上，通过候选门控融合选项编码分支与候选内容分支，显著增强多候选区分力与选项顺序一致性。
 - **📈 自主自迭代演进（RSI）** — 构建“全量评测 → 缺陷归因 → 方案设计 → 自动训练 → 对照验证”闭环，持续驱动决策能力稳步提升。
+
+<a name="models"></a>
+
+## 开源模型
+
+| 模型 | 参数量 | 输入 | Hugging Face | 状态 |
+| --- | ---: | --- | --- | --- |
+| VLX-Decide-1.0-2B | 2.21B | 文本、JSON、图像、视频 | [模型卡与下载](https://huggingface.co/omlab/VLX-Decide-1.0-2B) | 已发布 |
+| VLX-Decide-1.0-27B | 26.09B | 文本、JSON、图像、视频 | [模型卡与下载](https://huggingface.co/omlab/VLX-Decide-1.0-27B) | 已发布 |
+
+<a name="quickstart"></a>
+
+## 🚀 快速开始
+
+克隆推理代码，在 Python 3.12 CUDA 环境中安装依赖。
+
+```bash
+git clone https://github.com/om-ai-lab/VLX-Decide.git
+cd VLX-Decide
+python -m pip install -r requirements.txt
+```
+
+在仓库根目录运行 2B 图像决策示例。首次调用会从 Hugging Face 下载对应模型包。
+
+```python
+from PIL import Image
+from vlx_decide_runtime import VLXDecide
+
+model = VLXDecide.from_pretrained("omlab/VLX-Decide-1.0-2B", device="cuda:0")
+answers = model.decide({
+    "images": [Image.new("RGB", (224, 224), "blue")],
+    "questions": {
+        "color": {
+            "type": "choice",
+            "instructions": "What color is the image?",
+            "criteria": {"blue": "Blue", "red": "Red"},
+        },
+    },
+})
+print(answers["color"]["probabilities"])
+```
+
+硬件要求、27B 加载、图像与视频请求及本地 HTTP 服务用法见[推理指南](docs/inference_zh.md)。
 
 <a name="demos"></a>
 
@@ -167,24 +211,6 @@ VLX-Decide 通过四个阶段完成单次前向决策：
   <sub><strong>VLX-Decide-1.0 (2B)</strong> 在 Decision Index（text public）上的真实自迭代演进轨迹：从基线 <strong>35.3</strong> 持续提升至 <strong>64.5</strong>。每轮包含方案设计、自动训练与对照验证。</sub>
 </p>
 
-<a name="roadmap"></a>
-
-## 🚀 发布状态与路线图
-
-VLX-Decide 规划覆盖从端侧到云端的多尺寸多模态决策模型家族，当前各模块开放进度如下：
-
-| 模块 | 说明 | 当前状态 |
-| --- | --- | --- |
-| 项目主页与场景示例 | 官方技术介绍、架构总览、RSI 演进轨迹与真实场景示例 | **已发布** *（本仓库）* |
-| **VLX-Decide-1.0 系列模型** | `2B` / `27B` 模型权重 | **Coming Soon** |
-| **技术博客** | 详细能力拆解、基准对比与更多真实案例 | **Coming Soon** |
-
-### 📦 仓库范围说明
-
-本仓库现阶段提供 VLX-Decide 的官方项目介绍、架构素材与真实场景示例。**模型权重尚未在本仓库发布，敬请关注后续更新。** 在线交互体验请前往 [om-ai.com](https://platform.om-ai.com)，也欢迎加入下方 OmAI Lab 官方社群获取发布通知。
-
-欢迎提交文档勘误、失效链接反馈与场景建议，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
 <a name="community"></a>
 
 ## 🤝 社区
@@ -214,6 +240,8 @@ VLX-Decide 规划覆盖从端侧到云端的多尺寸多模态决策模型家族
 
 如需技术支持、商务合作或社区咨询，请联系：**[marketing@hzlh.com](mailto:marketing@hzlh.com)**
 
+欢迎提交文档勘误、失效链接反馈与场景建议。[CONTRIBUTING.md](CONTRIBUTING.md)
+
 <a name="lineage"></a>
 
 ## 🌱 技术谱系
@@ -222,9 +250,22 @@ VLX-Decide 规划覆盖从端侧到云端的多尺寸多模态决策模型家族
 
 [OmDet](https://github.com/om-ai-lab/OmDet) · [VLM-R1](https://github.com/om-ai-lab/VLM-R1) · [VLM-FO1](https://github.com/om-ai-lab/VLM-FO1) · [VLX-Seek](https://github.com/om-ai-lab/VLX-Seek) · [VLX-Flow](https://github.com/om-ai-lab/VLX-Flow) · [VLX-Go](https://github.com/om-ai-lab/VLX-Go) · [VLX-VR](https://github.com/om-ai-lab/VLX-VR)
 
+## 论文引用
+
+如果在研究中使用了 VLX-Decide 或 MADI，请引用这篇论文。
+
+```bibtex
+@article{zhao2026vlxdecide,
+  title={VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments},
+  author={Zhao, Tiancheng and Liu, Peng and Ma, Yibo and Fang, Chunxin and Lee, Kyusong},
+  journal={arXiv preprint arXiv:2612.11416},
+  year={2026}
+}
+```
+
 ## 📄 开源协议
 
-本项目及后续发布的 VLX-Decide 模型遵循 [OmAI Model License v1.0](LICENSE)。完整条款请参见 [LICENSE](LICENSE)。
+本项目及 VLX-Decide 模型遵循 OmAI Model License v1.0。[完整条款](LICENSE)
 
 <p align="center">
   <a href="#top">↑ 返回顶部</a>
