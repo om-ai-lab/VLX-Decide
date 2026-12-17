@@ -19,6 +19,12 @@ cd VLX-Decide
 python -m pip install -r requirements.txt
 ```
 
+### 注意力后端
+
+语言与视觉塔默认使用 FlashAttention-2（`flash_attention_2`）。NVIDIA Docker 镜像已包含 `flash_attn`。缺少该依赖时，默认加载模型会报错。如需使用 PyTorch SDPA，可设置 `VLX_ATTN_IMPL=sdpa`，或给 `from_pretrained` 传入 `attn_implementation="sdpa"`。
+
+在单张 A100-PCIE-40GB 上，512 token 的纯文本决策使用 FlashAttention-2 耗时约 59 ms，使用 SDPA 耗时约 66 ms（进程内 `decide()` 计时，8 次）。同一请求的概率最大差异为 0.006。
+
 ## 加载模型
 
 在仓库根目录运行 Python。首次调用会将 Hugging Face 模型包下载到本地缓存。通过仓库 ID 选择 2B 或 27B。

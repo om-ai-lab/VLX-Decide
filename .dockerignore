@@ -1,0 +1,19 @@
+# Build context for docker/Dockerfile.nvidia_x86 (run from the repository root).
+# Keep weights and dev-only material out of the image; they are mounted at run
+# time instead (docker run -v "$PWD:/workspace" ...).
+.git
+.github
+.gitignore
+.dockerignore
+.agents
+.codex
+.vscode
+参考/
+resources/
+assets/
+**/__pycache__/
+**/*.pyc
+*.log
+.env
+.env.*
+.cache/

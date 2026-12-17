@@ -126,6 +126,10 @@ answers = model.decide({
 print(answers["color"]["probabilities"])
 ```
 
+### NVIDIA x86_64 Docker 推理
+
+VLX-Decide 同时提供 NVIDIA x86_64 推理镜像（NGC PyTorch 26.08、CUDA 13.4，驱动 580 及以上），并附带宿主机预检与运行脚本。可从 [docker/Dockerfile.nvidia_x86](docker/Dockerfile.nvidia_x86) 自行构建，或直接拉取 `registry.linker.cc/vlx/vlx-decide:py3.12-ubuntu24.04-nvidia-x86_64`；两种方式的构建、启动与验证步骤见 [NVIDIA x86 Docker 推理指南](docs/nvidia_x86/inference_zh.md)。
+
 硬件要求、27B 加载、图像与视频请求及本地 HTTP 服务用法见[推理指南](docs/inference_zh.md)。
 
 <a name="demos"></a>

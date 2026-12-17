@@ -67,18 +67,47 @@ def base_of(source: Source) -> tuple[str, str | None]:
     return source.repo_id, source.revision
 
 
-def enable_noncausal_full_attention(text_model: nn.Module) -> None:
+DEFAULT_ATTENTION_IMPLEMENTATION = "flash_attention_2"
+ATTENTION_IMPLEMENTATIONS = (DEFAULT_ATTENTION_IMPLEMENTATION, "sdpa")
+
+
+def resolve_attention_implementation(name: str | None = None) -> str:
+    """Choose the attention backend for the language and vision towers.
+
+    An explicit argument overrides ``VLX_ATTN_IMPL``, which overrides the FlashAttention-2 default.
+    """
+    implementation = (name or os.environ.get("VLX_ATTN_IMPL") or DEFAULT_ATTENTION_IMPLEMENTATION).strip()
+    if implementation not in ATTENTION_IMPLEMENTATIONS:
+        raise ValueError(
+            f"unknown attention implementation {implementation!r} "
+            f"(one of {', '.join(ATTENTION_IMPLEMENTATIONS)})"
+        )
+    if implementation == "flash_attention_2":
+        import flash_attn  # noqa: F401  fail early when the package is missing
+    return implementation
+
+
+def enable_noncausal_full_attention(text_model: nn.Module, attn_implementation: str | None = None) -> None:
     """Softmax-attention layers see the whole prompt; Gated DeltaNet layers keep their causal scan.
 
-    Same masks as the shared runtime (``core_runtime.enable_noncausal_full_attention``): a boolean
-    ``[B, 1, 1, L]`` key mask (padding excluded) for full attention and transformers' recurrent padding
-    mask for the linear-attention layers. Unlike the runtime hook it allows autograd (it never needs the
-    embeddings: the multimodal backbone always passes ``inputs_embeds``).
+    Same masks as the shared runtime (``core_runtime.enable_noncausal_full_attention``): a boolean key
+    mask (padding excluded) for full attention and transformers' recurrent padding mask for the
+    linear-attention layers. SDPA takes the key mask as ``[B, 1, 1, L]``; FlashAttention-2 takes the
+    same padding information as a 2D ``[B, L]`` mask and reads causality from the module, so every
+    full-attention layer is marked non-causal here. Unlike the runtime hook it allows autograd (it
+    never needs the embeddings: the multimodal backbone always passes ``inputs_embeds``).
     """
     from transformers.masking_utils import create_recurrent_attention_mask
 
-    if text_model.config._attn_implementation != "sdpa":
-        raise ValueError("noncausal full attention requires SDPA")
+    implementation = attn_implementation or text_model.config._attn_implementation
+    if implementation not in ATTENTION_IMPLEMENTATIONS:
+        raise ValueError(f"noncausal full attention does not support {implementation!r}")
+
+    # FlashAttention reads is_causal from the module; SDPA already becomes non-causal whenever a mask
+    # is supplied, but marking the modules keeps both backends on the same contract.
+    for layer in text_model.layers:
+        if getattr(layer, "block_type", None) == "full_attention":
+            layer.self_attn.is_causal = False
 
     def mask_inputs(module, args, kwargs):
         if args:
@@ -94,8 +123,9 @@ def enable_noncausal_full_attention(text_model: nn.Module) -> None:
             padding = torch.ones(embeddings.shape[:2], device=embeddings.device, dtype=torch.bool)
         if isinstance(padding, dict):  # already converted (e.g. re-entrant checkpointing)
             return args, kwargs
+        full_mask = padding.bool() if implementation == "flash_attention_2" else padding[:, None, None, :].bool()
         kwargs["attention_mask"] = {
-            "full_attention": padding[:, None, None, :].bool(),
+            "full_attention": full_mask,
             "linear_attention": create_recurrent_attention_mask(
                 config=module.config, inputs_embeds=embeddings, attention_mask=padding
             ),
@@ -182,7 +212,7 @@ class DecisionModel(nn.Module):
     """
 
     def __init__(self, backbone: nn.Module, readout: torch.Tensor, temperature: float = 1.0, arch: str = "code-readout",
-                 pointer_pool: str = "mean"):
+                 pointer_pool: str = "mean", attn_implementation: str | None = None):
         super().__init__()
         if arch not in ARCHS:
             raise ValueError(f"unknown arch {arch!r} (one of {', '.join(ARCHS)})")
@@ -192,7 +222,7 @@ class DecisionModel(nn.Module):
         self.arch = arch
         if arch == "pointer":
             self.pointer = PointerReadout(readout.shape[1], pool=pointer_pool)
-        enable_noncausal_full_attention(backbone.language_model)
+        enable_noncausal_full_attention(backbone.language_model, attn_implementation)
 
     @property
     def config(self):
@@ -332,8 +362,9 @@ def register_chunked_sdpa(chunk: int = 1024) -> str:
     return CHUNKED_SDPA
 
 
-def load_backbone(source: Source, device: str | torch.device = "cpu", dtype=torch.bfloat16):
-    """The ``Qwen3_5Model`` of a base checkpoint or code-readout-format package (SDPA attention)."""
+def load_backbone(source: Source, device: str | torch.device = "cpu", dtype=torch.bfloat16,
+                  attn_implementation: str = DEFAULT_ATTENTION_IMPLEMENTATION):
+    """The ``Qwen3_5Model`` of a base checkpoint or code-readout-format package."""
     from transformers.models.qwen3_5.configuration_qwen3_5 import Qwen3_5Config
     from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5Model
 
@@ -346,7 +377,7 @@ def load_backbone(source: Source, device: str | torch.device = "cpu", dtype=torc
         str(source.path),
         config=backbone_config,
         dtype=dtype,
-        attn_implementation="sdpa",
+        attn_implementation=attn_implementation,
         device_map={"": str(device)},
     )
     # The runtime runs the vision patch embedding (a Conv3d with kernel == stride) as the equal linear
@@ -368,20 +399,23 @@ def initial_readout(source: Source, backbone: nn.Module, token_ids: list[int]) -
     return weight
 
 
-def build_model(source: Source, device: str | torch.device = "cpu", dtype=torch.bfloat16):
+def build_model(source: Source, device: str | torch.device = "cpu", dtype=torch.bfloat16,
+                attn_implementation: str | None = None):
     """(model, tokenizer, codes) from a base checkpoint or a code-readout-format package (with its pointer readout, if any)."""
     if source.is_package and source.decision.get("format_id") != FORMAT_ID:
         raise ValueError(f"unsupported package format {source.decision.get('format_id')!r}")
+    implementation = resolve_attention_implementation(attn_implementation)
     tokenizer = load_tokenizer(source.path)
     codes, token_ids = check_codes(tokenizer, source.decision)
-    backbone = load_backbone(source, device, dtype)
+    backbone = load_backbone(source, device, dtype, implementation)
     readout = initial_readout(source, backbone, token_ids)
     temperature = float((source.decision or {}).get("temperature", 1.0))
     arch = package_arch(source)
     pool = package_pointer_pool(source) if arch == "pointer" else "mean"
     if pool == "marker":
         assert_pointer_marker(tokenizer)
-    model = DecisionModel(backbone, readout.to(device), temperature, arch=arch, pointer_pool=pool)
+    model = DecisionModel(backbone, readout.to(device), temperature, arch=arch, pointer_pool=pool,
+                          attn_implementation=implementation)
     pointer = load_pointer(source)
     if pointer is not None:
         model.pointer.load_state_dict(pointer)

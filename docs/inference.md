@@ -19,6 +19,12 @@ cd VLX-Decide
 python -m pip install -r requirements.txt
 ```
 
+### Attention backend
+
+The language and vision towers default to FlashAttention-2 (`flash_attention_2`). The NVIDIA Docker image includes `flash_attn`. Without it, model loading fails unless you explicitly select PyTorch SDPA with `VLX_ATTN_IMPL=sdpa` or pass `attn_implementation="sdpa"` to `from_pretrained`.
+
+On one A100-PCIE-40GB, a 512-token text decision took about 59 ms with FlashAttention-2 and 66 ms with SDPA (in-process `decide()` timing, 8 runs). The maximum probability difference on the same request was 0.006.
+
 ## Load the model
 
 Run Python from the repository root. The first call downloads the Hugging Face package to the local cache. Select either published model by its repository ID.
