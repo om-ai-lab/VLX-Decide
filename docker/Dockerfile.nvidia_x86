@@ -1,0 +1,40 @@
+# VLX-Decide inference image for NVIDIA x86_64 hosts (e.g. A100, RTX 4090).
+#
+# Base: NVIDIA NGC PyTorch 26.08 - Ubuntu 24.04, Python 3.12, PyTorch 2.14,
+# CUDA 13.4, with the compiler Triton needs at run time. The CUDA 13.4 runtime
+# requires an NVIDIA driver of 580 or later; verified on 620.70.10.
+FROM nvcr.io/nvidia/pytorch:26.08-py3
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip config set global.index-url "${PIP_INDEX_URL}"
+
+COPY docker/requirements_docker.txt /tmp/requirements_docker.txt
+RUN pip install -r /tmp/requirements_docker.txt
+
+# causal-conv1d has no PyPI wheel for this Python/CUDA combination; install the
+# prebuilt CPython 3.12 / Linux x86_64 wheel built against CUDA 13, which is the
+# runtime this base image provides.
+ARG CAUSAL_CONV1D_WHEEL=causal_conv1d-1.7.0-cp312-cp312-linux_x86_64.whl
+ARG CAUSAL_CONV1D_URL=https://airesources.oss-cn-hangzhou.aliyuncs.com/atom/causal_conv1d-1.7.0-cp312-cp312-linux_x86_64.whl
+RUN curl -fsSL --retry 3 --retry-all-errors "${CAUSAL_CONV1D_URL}" -o "/tmp/${CAUSAL_CONV1D_WHEEL}" \
+    && pip install "/tmp/${CAUSAL_CONV1D_WHEEL}" \
+    && rm -f "/tmp/${CAUSAL_CONV1D_WHEEL}"
+
+# The build context is the repository root. Model weights are excluded by
+# .dockerignore and are mounted at run time (docker run -v "$PWD:/workspace").
+WORKDIR /workspace
+COPY . /workspace
+
+ENV HF_HOME=/workspace/.cache/huggingface \
+    TOKENIZERS_PARALLELISM=false
+
+EXPOSE 8000
+
+# Serve the published decision API. The script honours VLX_MODEL, VLX_DEVICE,
+# VLX_BATCH_SIZE, VLX_VERIFY, VLX_HOST, VLX_PORT and falls back to a Hugging Face
+# repository id when the mounted resources/ directory has no package.
+CMD ["bash", "scripts/serve_nvidia_x86.sh"]

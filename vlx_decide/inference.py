@@ -18,9 +18,12 @@ from .multimodal import is_multimodal  # noqa: E402
 
 class Decider:
     def __init__(self, model: str, *, revision: str | None = None, device: str = "cuda:0", batch_size: int = 1,
-                 permutation_average: bool = False, media_root: str | None = None):
+                 permutation_average: bool = False, media_root: str | None = None,
+                 attn_implementation: str | None = None):
         source = resolve_source(model, revision)
-        self.model, self.tokenizer, self.codes = build_model(source, device=device)
+        self.model, self.tokenizer, self.codes = build_model(
+            source, device=device, attn_implementation=attn_implementation
+        )
         self.model.eval()
         self.processor = load_media_processor(source.path)
         self.collate = Collator(self.tokenizer, self.processor, spans=self.model.uses_spans)

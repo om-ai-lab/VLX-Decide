@@ -126,6 +126,10 @@ answers = model.decide({
 print(answers["color"]["probabilities"])
 ```
 
+### Docker on NVIDIA x86_64
+
+VLX-Decide also ships an NVIDIA x86_64 inference image (NGC PyTorch 26.08, CUDA 13.4, driver 580 or later), together with a host preflight script and run/serve helpers. Build it from [docker/Dockerfile.nvidia_x86](docker/Dockerfile.nvidia_x86) or pull `registry.linker.cc/vlx/vlx-decide:py3.12-ubuntu24.04-nvidia-x86_64`; the [NVIDIA x86 Docker guide](docs/nvidia_x86/inference.md) covers both paths, run, and verification.
+
 For hardware requirements, 27B setup, image and video requests, and local HTTP serving, see the [inference guide](docs/inference.md).
 
 <a name="demos"></a>

@@ -1,0 +1,18 @@
+# Python dependencies for the NVIDIA x86_64 inference image (docker/Dockerfile.nvidia_x86).
+#
+# torch / torchvision come from the NGC base image (PyTorch 2.14, CUDA 13.4).
+# Do not pin them here: pip would replace them with the PyPI CUDA 12.8 wheels.
+transformers==5.17.0
+accelerate>=1.10
+safetensors>=0.6
+huggingface_hub>=1.0
+
+# Linear-attention (Gated DeltaNet) fast path.
+flash-linear-attention==0.5.2
+
+einops
+pillow>=10.1
+opencv-python-headless
+
+# causal-conv1d has no PyPI wheel for this Python/CUDA combination; the
+# Dockerfile installs the prebuilt cp312 x86_64 wheel instead.

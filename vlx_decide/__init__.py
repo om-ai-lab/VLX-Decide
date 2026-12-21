@@ -11,7 +11,8 @@ from .inference import Decider
 
 class VLXDecide(Decider):
     @classmethod
-    def from_pretrained(cls, model, *, revision=None, device="cuda:0", batch_size=1, verify="full", local_files_only=False):
+    def from_pretrained(cls, model, *, revision=None, device="cuda:0", batch_size=1, verify="full",
+                        local_files_only=False, attn_implementation=None):
         root = Path(model).expanduser()
         if not root.is_dir():
             from huggingface_hub import snapshot_download
@@ -30,7 +31,8 @@ class VLXDecide(Decider):
                 if digest != manifest["files_sha256"][name]:
                     raise ValueError(f"SHA-256 mismatch: {name}")
 
-        instance = cls(str(root), device=device, batch_size=batch_size)
+        instance = cls(str(root), device=device, batch_size=batch_size,
+                       attn_implementation=attn_implementation)
         if instance.model.arch != "pointer" or instance.model.pointer_pool != "last" or not instance.model.uses_spans:
             raise ValueError("The published last-token Pointer model did not load")
         exported = load_file(str(root / "pointer.safetensors"))
