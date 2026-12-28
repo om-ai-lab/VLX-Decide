@@ -82,7 +82,7 @@ curl http://127.0.0.1:8000/v1/systemone \
   -d '{"state":"I was charged twice.","questions":{"route":{"type":"choice","instructions":"Choose the support queue.","criteria":{"billing":"Billing","technical":"Technical support"}}}}'
 ```
 
-HTTP 请求中的 `images` 和 `videos` 必须使用 base64 data URL，服务端不会读取宿主机路径或 URL。[2B 模型卡中的 HTTP 示例](https://huggingface.co/omlab/VLX-Decide-1.0-2B#serve-locally-http-api)
+HTTP 请求中的 `images` 和 `videos` 必须使用 base64 data URL，服务端不会读取宿主机路径或 URL。[2B 模型卡中的 HTTP 示例](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B#serve-locally-http-api)
 
 ## 在容器内运行一次性检查
 
@@ -105,7 +105,7 @@ bash scripts/serve_nvidia_x86.sh                     # 在当前终端启动 HTT
 
 `scripts/serve_nvidia_x86.sh` 从环境变量读取 `VLX_MODEL`、`VLX_DEVICE`、`VLX_BATCH_SIZE`、`VLX_VERIFY`、`VLX_HOST` 和 `VLX_PORT`，例如 `VLX_DEVICE=cuda:1 bash scripts/serve_nvidia_x86.sh` 使用第二张显卡。`scripts/run_nvidia_x86.sh` 读取 `VLX_MODEL`、`VLX_DEVICE` 和 `VLX_VERIFY`。
 
-镜像不包含模型权重。请挂载包含 `resources/VLX-Decide-1.0-2B/` 的目录；或设置 `VLX_MODEL=omlab/VLX-Decide-1.0-2B` 在首次启动时从 Hugging Face 下载，并用 `-v "$HOME/.cache/huggingface:/workspace/.cache/huggingface"` 持久化缓存。
+镜像不包含模型权重。请挂载包含 `resources/VLX-Decide-1.0-2B/` 的目录；或设置 `VLX_MODEL=om-ai-lab/VLX-Decide-1.0-2B` 在首次启动时从 Hugging Face 下载，并用 `-v "$HOME/.cache/huggingface:/workspace/.cache/huggingface"` 持久化缓存。
 
 ## 确认加速路径
 

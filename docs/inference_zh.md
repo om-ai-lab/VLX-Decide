@@ -11,7 +11,7 @@
 | VLX-Decide-1.0-2B | BF16 权重约 4.4 GB。模型卡推荐使用 8–16 GB 显存的 GPU。 | 1 |
 | VLX-Decide-1.0-27B | 使用 80 GB 显存的 GPU。参考环境下模型加载后占用约 51 GB。 | 1 |
 
-批大小按问题数计算。较大的图像或较长的视频会增加显存占用。已验证的软件版本见模型卡。[2B 模型卡](https://huggingface.co/omlab/VLX-Decide-1.0-2B) · [27B 模型卡](https://huggingface.co/omlab/VLX-Decide-1.0-27B)
+批大小按问题数计算。较大的图像或较长的视频会增加显存占用。已验证的软件版本见模型卡。[2B 模型卡](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B) · [27B 模型卡](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B)
 
 ```bash
 git clone https://github.com/om-ai-lab/VLX-Decide.git
@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 from vlx_decide_runtime import VLXDecide
 
 model = VLXDecide.from_pretrained(
-    "omlab/VLX-Decide-1.0-2B",
+    "om-ai-lab/VLX-Decide-1.0-2B",
     device="cuda:0",
     batch_size=1,
 )
@@ -42,7 +42,7 @@ model = VLXDecide.from_pretrained(
 也可以把完整的模型包下载到指定目录，再把目录传给 `from_pretrained`。
 
 ```bash
-hf download omlab/VLX-Decide-1.0-27B --local-dir ../VLX-Decide-1.0-27B
+hf download om-ai-lab/VLX-Decide-1.0-27B --local-dir ../VLX-Decide-1.0-27B
 ```
 
 ```python
@@ -114,14 +114,14 @@ answers = model.decide({
 print(answers["moment"]["probabilities"])
 ```
 
-将示例中的文件路径替换为本地素材，并按实际画面调整候选项。点选、轨迹、视频帧和提问对象分别见模型卡中的 `point`、`trajectory`、`frame` 和 `subject`。[2B 请求格式](https://huggingface.co/omlab/VLX-Decide-1.0-2B#request--output-schema-text--multimodal) · [27B 请求格式](https://huggingface.co/omlab/VLX-Decide-1.0-27B#request--output-schema-text--multimodal)
+将示例中的文件路径替换为本地素材，并按实际画面调整候选项。点选、轨迹、视频帧和提问对象分别见模型卡中的 `point`、`trajectory`、`frame` 和 `subject`。[2B 请求格式](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B#request--output-schema-text--multimodal) · [27B 请求格式](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B#request--output-schema-text--multimodal)
 
 ## 启动 HTTP 服务
 
 从仓库根目录启动服务。用 `--name` 设置响应中显示的模型名。`--model` 也接受已下载的模型包目录。
 
 ```bash
-python vlx_decide_server.py --model omlab/VLX-Decide-1.0-2B \
+python vlx_decide_server.py --model om-ai-lab/VLX-Decide-1.0-2B \
   --name VLX-Decide-1.0-2B --device cuda:0 --batch-size 1
 
 curl http://127.0.0.1:8000/health
@@ -135,7 +135,7 @@ curl http://127.0.0.1:8000/v1/systemone \
   -d '{"state":"I was charged twice.","questions":{"route":{"type":"choice","instructions":"Choose the support queue.","criteria":{"billing":"Billing","technical":"Technical support"}}}}'
 ```
 
-HTTP 响应将 Python 的返回结果放在 `answers` 字段中。请求顶层的 `images` 和 `videos` 需编码为 base64 data URL，整个请求体上限为 64 MiB。[2B 模型卡中的 HTTP 示例](https://huggingface.co/omlab/VLX-Decide-1.0-2B#serve-locally-http-api)
+HTTP 响应将 Python 的返回结果放在 `answers` 字段中。请求顶层的 `images` 和 `videos` 需编码为 base64 data URL，整个请求体上限为 64 MiB。[2B 模型卡中的 HTTP 示例](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B#serve-locally-http-api)
 
 ## 常见问题
 

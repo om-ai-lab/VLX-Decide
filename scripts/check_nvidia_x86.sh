@@ -68,7 +68,7 @@ if [[ -f resources/VLX-Decide-1.0-2B/MODEL_MANIFEST.json ]]; then
 elif [[ -f resources/VLX-Decide-1.0-27B/MODEL_MANIFEST.json ]]; then
     ok "27B model package present at resources/VLX-Decide-1.0-27B"
 else
-    warn "no local model package; download one with: hf download omlab/VLX-Decide-1.0-2B --local-dir resources/VLX-Decide-1.0-2B"
+    warn "no local model package; download one with: hf download om-ai-lab/VLX-Decide-1.0-2B --local-dir resources/VLX-Decide-1.0-2B"
 fi
 
 if [[ "${status}" -eq 0 ]]; then

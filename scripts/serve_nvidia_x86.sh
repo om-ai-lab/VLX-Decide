@@ -6,7 +6,7 @@
 #
 # Environment:
 #   VLX_MODEL      local package dir or Hugging Face id (default: resources/VLX-Decide-1.0-2B,
-#                  fallback: omlab/VLX-Decide-1.0-2B when the local package is missing)
+#                  fallback: om-ai-lab/VLX-Decide-1.0-2B when the local package is missing)
 #   VLX_DEVICE     cuda:0, cuda:1, ... (default: cuda:0)
 #   VLX_BATCH_SIZE questions per forward pass (default: 1)
 #   VLX_VERIFY     size (default, checks sizes + pointer hash) or full

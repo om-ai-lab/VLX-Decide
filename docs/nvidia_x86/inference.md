@@ -82,7 +82,7 @@ curl http://127.0.0.1:8000/v1/systemone \
   -d '{"state":"I was charged twice.","questions":{"route":{"type":"choice","instructions":"Choose the support queue.","criteria":{"billing":"Billing","technical":"Technical support"}}}}'
 ```
 
-The response wraps the result under `answers` and adds `model` and `usage.latency_ms`. HTTP `images` and `videos` must be base64 data URLs; the server does not open host paths or URLs. [HTTP examples in the 2B model card](https://huggingface.co/omlab/VLX-Decide-1.0-2B#serve-locally-http-api)
+The response wraps the result under `answers` and adds `model` and `usage.latency_ms`. HTTP `images` and `videos` must be base64 data URLs; the server does not open host paths or URLs. [HTTP examples in the 2B model card](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B#serve-locally-http-api)
 
 ## Run one-shot checks inside the container
 
@@ -105,7 +105,7 @@ bash scripts/serve_nvidia_x86.sh                     # start the HTTP server in 
 
 `scripts/serve_nvidia_x86.sh` reads `VLX_MODEL`, `VLX_DEVICE`, `VLX_BATCH_SIZE`, `VLX_VERIFY`, `VLX_HOST`, and `VLX_PORT` from the environment, so `VLX_DEVICE=cuda:1 bash scripts/serve_nvidia_x86.sh` serves from the second GPU. `scripts/run_nvidia_x86.sh` reads `VLX_MODEL`, `VLX_DEVICE`, and `VLX_VERIFY`.
 
-The image contains no weights. Either mount a directory holding `resources/VLX-Decide-1.0-2B/`, or set `VLX_MODEL=omlab/VLX-Decide-1.0-2B` to download from Hugging Face on first start and persist the cache with `-v "$HOME/.cache/huggingface:/workspace/.cache/huggingface"`.
+The image contains no weights. Either mount a directory holding `resources/VLX-Decide-1.0-2B/`, or set `VLX_MODEL=om-ai-lab/VLX-Decide-1.0-2B` to download from Hugging Face on first start and persist the cache with `-v "$HOME/.cache/huggingface:/workspace/.cache/huggingface"`.
 
 ## Verify the accelerated path
 

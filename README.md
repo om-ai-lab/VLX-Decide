@@ -113,7 +113,7 @@ From the repository root, run an image decision with the 2B model. The first cal
 from PIL import Image
 from vlx_decide_runtime import VLXDecide
 
-model = VLXDecide.from_pretrained("omlab/VLX-Decide-1.0-2B", device="cuda:0")
+model = VLXDecide.from_pretrained("om-ai-lab/VLX-Decide-1.0-2B", device="cuda:0")
 answers = model.decide({
     "images": [Image.new("RGB", (224, 224), "blue")],
     "questions": {

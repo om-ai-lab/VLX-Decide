@@ -11,7 +11,7 @@ The examples use Python 3.12 and a CUDA-enabled NVIDIA GPU. Install PyTorch and 
 | VLX-Decide-1.0-2B | BF16 weights are about 4.4 GB. The model card recommends an 8–16 GB GPU. | 1 |
 | VLX-Decide-1.0-27B | Use an 80 GB GPU. The loaded model used about 51 GB in the reference environment. | 1 |
 
-Each batch contains questions, and larger images or longer videos can increase memory usage. See the model cards for the tested software settings. [2B model card](https://huggingface.co/omlab/VLX-Decide-1.0-2B) · [27B model card](https://huggingface.co/omlab/VLX-Decide-1.0-27B)
+Each batch contains questions, and larger images or longer videos can increase memory usage. See the model cards for the tested software settings. [2B model card](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B) · [27B model card](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B)
 
 ```bash
 git clone https://github.com/om-ai-lab/VLX-Decide.git
@@ -33,7 +33,7 @@ Run Python from the repository root. The first call downloads the Hugging Face p
 from vlx_decide_runtime import VLXDecide
 
 model = VLXDecide.from_pretrained(
-    "omlab/VLX-Decide-1.0-2B",
+    "om-ai-lab/VLX-Decide-1.0-2B",
     device="cuda:0",
     batch_size=1,
 )
@@ -42,7 +42,7 @@ model = VLXDecide.from_pretrained(
 For a separate local copy, download the complete package and pass its directory to `from_pretrained`.
 
 ```bash
-hf download omlab/VLX-Decide-1.0-27B --local-dir ../VLX-Decide-1.0-27B
+hf download om-ai-lab/VLX-Decide-1.0-27B --local-dir ../VLX-Decide-1.0-27B
 ```
 
 ```python
@@ -114,14 +114,14 @@ answers = model.decide({
 print(answers["moment"]["probabilities"])
 ```
 
-Use your own image or video paths and adjust the candidates to match. The model cards document additional formats, including `point`, `trajectory`, `frame`, and `subject`. [2B request schema](https://huggingface.co/omlab/VLX-Decide-1.0-2B#request--output-schema-text--multimodal) · [27B request schema](https://huggingface.co/omlab/VLX-Decide-1.0-27B#request--output-schema-text--multimodal)
+Use your own image or video paths and adjust the candidates to match. The model cards document additional formats, including `point`, `trajectory`, `frame`, and `subject`. [2B request schema](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B#request--output-schema-text--multimodal) · [27B request schema](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B#request--output-schema-text--multimodal)
 
 ## Serve over HTTP
 
 Start the server from the repository root. Set `--name` to the chosen model ID suffix for the response label. `--model` also accepts a local package directory.
 
 ```bash
-python vlx_decide_server.py --model omlab/VLX-Decide-1.0-2B \
+python vlx_decide_server.py --model om-ai-lab/VLX-Decide-1.0-2B \
   --name VLX-Decide-1.0-2B --device cuda:0 --batch-size 1
 
 curl http://127.0.0.1:8000/health
@@ -135,7 +135,7 @@ curl http://127.0.0.1:8000/v1/systemone \
   -d '{"state":"I was charged twice.","questions":{"route":{"type":"choice","instructions":"Choose the support queue.","criteria":{"billing":"Billing","technical":"Technical support"}}}}'
 ```
 
-The response wraps the Python result under `answers`. Encode top-level HTTP `images` and `videos` as base64 data URLs. The server accepts request bodies up to 64 MiB. [HTTP examples in the 2B model card](https://huggingface.co/omlab/VLX-Decide-1.0-2B#serve-locally-http-api)
+The response wraps the Python result under `answers`. Encode top-level HTTP `images` and `videos` as base64 data URLs. The server accepts request bodies up to 64 MiB. [HTTP examples in the 2B model card](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B#serve-locally-http-api)
 
 ## Troubleshooting
 

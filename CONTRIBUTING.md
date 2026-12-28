@@ -2,7 +2,7 @@
 
 English | [中文](#中文说明)
 
-This repository hosts the **VLX-Decide** inference code, documentation, architecture visuals, and representative demos. Model packages are available on Hugging Face. [2B model card](https://huggingface.co/omlab/VLX-Decide-1.0-2B) · [27B model card](https://huggingface.co/omlab/VLX-Decide-1.0-27B)
+This repository hosts the **VLX-Decide** inference code, documentation, architecture visuals, and representative demos. Model packages are available on Hugging Face. [2B model card](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B) · [27B model card](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B)
 
 ## Contribution Scope
 
@@ -25,7 +25,7 @@ Please include the affected file or figure, what looks wrong or unclear, and you
 
 ## 中文说明
 
-本仓库提供 **VLX-Decide** 的推理代码、使用文档、架构素材和真实场景示例。模型包在 Hugging Face 下载。[2B 模型卡](https://huggingface.co/omlab/VLX-Decide-1.0-2B) · [27B 模型卡](https://huggingface.co/omlab/VLX-Decide-1.0-27B)
+本仓库提供 **VLX-Decide** 的推理代码、使用文档、架构素材和真实场景示例。模型包在 Hugging Face 下载。[2B 模型卡](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B) · [27B 模型卡](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B)
 
 欢迎就以下方面提交 Issue 或 PR：
 

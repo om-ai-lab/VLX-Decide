@@ -26,10 +26,10 @@
   <a href="https://arxiv.org/abs/2612.11416">
     <img alt="论文 (arXiv:2612.11416)" src="https://img.shields.io/badge/arXiv-2612.11416-b31b1b?logo=arxiv&logoColor=white&style=flat-square">
   </a>
-  <a href="https://huggingface.co/omlab/VLX-Decide-1.0-2B">
+  <a href="https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B">
     <img alt="Hugging Face 上的 VLX-Decide-1.0-2B" src="https://img.shields.io/badge/Hugging%20Face-VLX--Decide--1.0--2B-a15c07?style=flat-square&amp;logo=huggingface&amp;logoColor=white">
   </a>
-  <a href="https://huggingface.co/omlab/VLX-Decide-1.0-27B">
+  <a href="https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B">
     <img alt="Hugging Face 上的 VLX-Decide-1.0-27B" src="https://img.shields.io/badge/Hugging%20Face-VLX--Decide--1.0--27B-a15c07?style=flat-square&amp;logo=huggingface&amp;logoColor=white">
   </a>
   <a href="https://modelscope.cn/models/Om_AI_Lab/VLX-Decide-1.0-2B">
@@ -91,8 +91,8 @@
 
 | 模型 | 参数量 | 输入 | Hugging Face | 魔搭 ModelScope | 状态 |
 | --- | ---: | --- | --- | --- | --- |
-| VLX-Decide-1.0-2B | 2.21B | 文本、JSON、图像、视频 | [模型卡与下载](https://huggingface.co/omlab/VLX-Decide-1.0-2B) | [模型卡与下载](https://modelscope.cn/models/Om_AI_Lab/VLX-Decide-1.0-2B) | 已发布 |
-| VLX-Decide-1.0-27B | 26.09B | 文本、JSON、图像、视频 | [模型卡与下载](https://huggingface.co/omlab/VLX-Decide-1.0-27B) | [模型卡与下载](https://modelscope.cn/models/Om_AI_Lab/VLX-Decide-1.0-27B) | 已发布 |
+| VLX-Decide-1.0-2B | 2.21B | 文本、JSON、图像、视频 | [模型卡与下载](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-2B) | [模型卡与下载](https://modelscope.cn/models/Om_AI_Lab/VLX-Decide-1.0-2B) | 已发布 |
+| VLX-Decide-1.0-27B | 26.09B | 文本、JSON、图像、视频 | [模型卡与下载](https://huggingface.co/om-ai-lab/VLX-Decide-1.0-27B) | [模型卡与下载](https://modelscope.cn/models/Om_AI_Lab/VLX-Decide-1.0-27B) | 已发布 |
 
 <a name="quickstart"></a>
 
@@ -112,7 +112,7 @@ python -m pip install -r requirements.txt
 from PIL import Image
 from vlx_decide_runtime import VLXDecide
 
-model = VLXDecide.from_pretrained("omlab/VLX-Decide-1.0-2B", device="cuda:0")
+model = VLXDecide.from_pretrained("om-ai-lab/VLX-Decide-1.0-2B", device="cuda:0")
 answers = model.decide({
     "images": [Image.new("RGB", (224, 224), "blue")],
     "questions": {
